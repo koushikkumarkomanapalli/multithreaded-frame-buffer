@@ -1,0 +1,20 @@
+=== Valgrind memcheck, slow consumer ===
+==7765== Memcheck, a memory error detector
+==7765== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==7765== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==7765== Command: ./multithreaded-frame-buffer/build/frame_buffer --producer-fps 60 --consumer-fps 30 --seconds 1 --capacity 4
+==7765== 
+producer 60.0 fps, consumer 30.0 fps, capacity 4, frames 60 (64x64)
+elapsed_s=1.134 produced=60 consumed=34 dropped=26 remaining=0
+max_queue_depth=4 avg_latency_ms=57.010 checksum_errors=0
+check produced == consumed + dropped + remaining : PASS
+==7765== 
+==7765== HEAP SUMMARY:
+==7765==     in use at exit: 0 bytes in 0 blocks
+==7765==   total heap usage: 74 allocs, 74 frees, 327,720 bytes allocated
+==7765== 
+==7765== All heap blocks were freed -- no leaks are possible
+==7765== 
+==7765== For lists of detected and suppressed errors, rerun with: -s
+==7765== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+valgrind-exit=0

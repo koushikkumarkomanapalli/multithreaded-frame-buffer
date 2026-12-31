@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(multithreaded_frame_buffer CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(frame_buffer src/main.cpp)
+target_compile_options(frame_buffer PRIVATE -Wall -Wextra -O2)
+find_package(Threads REQUIRED)
+target_link_libraries(frame_buffer PRIVATE Threads::Threads)

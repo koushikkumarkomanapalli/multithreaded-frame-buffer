@@ -1,0 +1,18 @@
+=== GDB batch run ===
+Breakpoint 1 at 0x37dc: file multithreaded-frame-buffer/src/main.cpp, line 145.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main (argc=9, argv=0x7fffffffcba8) at multithreaded-frame-buffer/src/main.cpp:145
+145	int main(int argc, char** argv) {
+#0  main (argc=9, argv=0x7fffffffcba8) at multithreaded-frame-buffer/src/main.cpp:145
+[New Thread 0x7ffff7a016c0 (LWP 7804)]
+[New Thread 0x7ffff72006c0 (LWP 7805)]
+producer 30.0 fps, consumer 30.0 fps, capacity 8, frames 30 (64x64)
+elapsed_s=1.000 produced=30 consumed=30 dropped=0 remaining=0
+max_queue_depth=1 avg_latency_ms=0.093 checksum_errors=0
+check produced == consumed + dropped + remaining : PASS
+[Thread 0x7ffff72006c0 (LWP 7805) exited]
+[Thread 0x7ffff7a016c0 (LWP 7804) exited]
+[Inferior 1 (process 7801) exited normally]
+gdb-exit=0

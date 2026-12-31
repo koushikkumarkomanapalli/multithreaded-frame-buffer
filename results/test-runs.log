@@ -1,0 +1,24 @@
+=== normal mode ===
+producer 30.0 fps, consumer 30.0 fps, capacity 8, frames 90 (64x64)
+elapsed_s=3.000 produced=90 consumed=90 dropped=0 remaining=0
+max_queue_depth=1 avg_latency_ms=0.026 checksum_errors=0
+check produced == consumed + dropped + remaining : PASS
+exit=0
+=== slow consumer mode ===
+producer 120.0 fps, consumer 30.0 fps, capacity 8, frames 240 (64x64)
+elapsed_s=2.267 produced=240 consumed=68 dropped=172 remaining=0
+max_queue_depth=8 avg_latency_ms=71.328 checksum_errors=0
+check produced == consumed + dropped + remaining : PASS
+exit=0
+=== AddressSanitizer + UBSan, normal ===
+producer 30.0 fps, consumer 30.0 fps, capacity 8, frames 60 (64x64)
+elapsed_s=2.001 produced=60 consumed=60 dropped=0 remaining=0
+max_queue_depth=1 avg_latency_ms=0.059 checksum_errors=0
+check produced == consumed + dropped + remaining : PASS
+exit=0
+=== AddressSanitizer + UBSan, slow consumer ===
+producer 120.0 fps, consumer 30.0 fps, capacity 4, frames 120 (64x64)
+elapsed_s=1.134 produced=120 consumed=34 dropped=86 remaining=0
+max_queue_depth=4 avg_latency_ms=36.038 checksum_errors=0
+check produced == consumed + dropped + remaining : PASS
+exit=0
